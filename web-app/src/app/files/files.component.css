@@ -1,0 +1,33 @@
+    .upload-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      border-radius: 12px; /* Rounded corners */
+    }
+
+        h2 {
+      margin-bottom: 16px;
+    }
+
+    .tile-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .import-card {
+      width: 100%;
+      flex: 1;
+    }
+
+    .source-label {
+      margin-top: 8px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    mat-card-content p {
+      margin: 4px 0;
+    }

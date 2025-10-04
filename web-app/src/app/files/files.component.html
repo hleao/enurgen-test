@@ -1,0 +1,33 @@
+<div *ngIf="imports.length == 0" class="file-list">
+    <app-drag-drop-upload (filesSelected)="onFilesSelected($event)"></app-drag-drop-upload>
+</div>
+
+<button *ngIf="imports.length > 0" mat-raised-button color="accent" class="upload-btn">
+    <mat-icon>cloud_upload</mat-icon>
+    Upload
+</button>
+
+<div>
+   <h2>Import Files</h2>
+
+    <mat-grid-list cols="3" rowHeight="1:1.2" gutterSize="16px">
+      <mat-grid-tile *ngFor="let imp of imports" class="tile">
+        <div class="tile-content">
+          <!-- Import Info Card -->
+          <mat-card class="import-card">
+            <mat-card-content>
+              <p>{{ imp.importStartTime | date:'short' }}</p>
+              <p>{{ imp.importEndTime ? (imp.importEndTime | date:'short') : '—' }}</p>
+              <p>{{ imp.successCount ?? 0 }}</p>
+              <p>{{ imp.errorCount ?? 0 }}</p>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Source Label below card -->
+          <div class="source-label">
+            {{ imp.source || 'Unknown Source' }}
+          </div>
+        </div>
+      </mat-grid-tile>
+    </mat-grid-list>
+</div>

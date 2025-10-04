@@ -1,0 +1,13 @@
+    .sidenav-container { height: 100vh; }
+    .sidenav { width: 220px; display: flex; flex-direction: column; }
+    .sidenav-header {
+      font-size: 18px;
+      font-weight: 600;
+      text-align: center;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .content { padding: 16px; }
+    .active-link { font-weight: bold; color: #1976d2; }
