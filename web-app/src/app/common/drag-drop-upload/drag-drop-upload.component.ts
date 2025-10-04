@@ -77,6 +77,7 @@ export class DragDropUploadComponent {
     const input = event.target as HTMLInputElement;
     if (input.files) {
       this.emitFiles(input.files);
+      input.value = '';
     }
   }
 
