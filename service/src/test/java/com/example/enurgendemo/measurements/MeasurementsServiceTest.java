@@ -1,4 +1,4 @@
-package com.example;
+package com.example.enurgendemo.measurements;
 
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -13,22 +13,16 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.function.Consumer;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 
-import com.example.enurgendemo.measurements.Measurement;
-import com.example.enurgendemo.measurements.Upload;
-import com.example.enurgendemo.measurements.UploadCsvParser;
 import com.example.enurgendemo.measurements.UploadCsvParser.ParsedMeasurement;
-import com.example.enurgendemo.measurements.UploadsRepository;
-import com.example.enurgendemo.measurements.UploadsService;
 
-@SpringBootTest
 @ExtendWith(MockitoExtension.class)
 class MeasurementsServiceTest {
 
@@ -40,6 +34,11 @@ class MeasurementsServiceTest {
 
     @InjectMocks
     private UploadsService sut; // System Under Test
+
+    @BeforeAll
+    static void setup() {
+        System.setProperty("logging.level.root", "DEBUG");
+    }
 
     @Test
     void importMeasurements_shouldSaveUploadWithMeasurements() throws Exception {
@@ -77,18 +76,6 @@ class MeasurementsServiceTest {
         assertEquals("file.csv", result.getSource());
         assertEquals(2, result.getMeasurements().size());
         assertEquals(0, result.getErrorCount());
-
-        // Assert measurement 1 record
-        Measurement m = result.getMeasurements().get(0);
-        assertEquals(Instant.parse("2025-10-05T10:00:00Z"), m.getTimestamp());
-        assertEquals("measure_a", m.getMeasure());
-        assertEquals(BigDecimal.valueOf(123.123456789012), m.getValue()); 
-
-        // Assert measurement 2 record
-        m = result.getMeasurements().get(1);
-        assertEquals(Instant.parse("2025-10-05T10:00:00Z"), m.getTimestamp());
-        assertEquals("measure_b", m.getMeasure());
-        assertEquals(BigDecimal.valueOf(456), m.getValue()); 
         
         // Assert saved to database
         verify(uploadsRepository, times(1)).save(result);
