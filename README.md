@@ -1,4 +1,4 @@
-# Enurgen Demo
+# Enurgen Test
 
 This project contains two main components:
 - **Backend Service** (Java 17, Spring Boot)
