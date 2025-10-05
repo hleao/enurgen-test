@@ -1,33 +1,87 @@
-    .upload-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 1000;
-      border-radius: 12px; /* Rounded corners */
-    }
+.upload-btn {
+  margin-left: auto;
+}
 
-        h2 {
-      margin-bottom: 16px;
-    }
+mat-toolbar {
+  background-color: transparent;
+}
 
-    .tile-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-    }
+.tile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: calc(100% - 20px);
+}
 
-    .import-card {
-      width: 100%;
-      flex: 1;
-    }
+.upload-drop-area p{
+  text-align: center;
+  opacity: .4;
+}
 
-    .source-label {
-      margin-top: 8px;
-      font-weight: 500;
-      text-align: center;
-    }
+.import-card {
+  width: 100%;
+  flex: 1;
+  border-radius: 20px;
+}
 
-    mat-card-content p {
-      margin: 4px 0;
-    }
+.import-counters {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.import-counter-success {
+  color: green;
+}
+.import-counter-error {
+  color: red;
+}
+
+.import-date {
+  font-size: .8em;
+}
+
+mat-card-content .import-time {
+  font-size: .7em;
+  opacity: .5;
+  text-align: end;
+  margin-top: -5px;
+}
+
+.source-label {
+  margin-top: 8px;
+  /* font-weight: 100; */
+  text-align: center;
+}
+
+mat-card-content p {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* gap: 5px; */
+}
+
+mat-card-content p mat-icon {
+  opacity: .7;
+}
+
+mat-card-content {
+  height: 100%;
+}
+
+.pending-uploads-grid {
+  opacity: .5;
+}
+
+.upload-progress {
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 2em;
+  font-weight: 100;
+  /* color: blue; */
+}

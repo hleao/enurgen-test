@@ -1,51 +1,46 @@
-import { Injectable } from '@angular/core';
+import { Injectable, ViewChild } from '@angular/core';
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { MeasurementImport } from './file';
+import { Upload } from './file';
 
+/**
+ * Service to interact with the backend API for file uploads
+ * Provides methods to get the list of uploads and to upload new files
+ */
 @Injectable({
     providedIn: 'root'
 })
-export class MeasurementImportService {
-    private baseUrl = 'http://localhost:8080/imports';
+export class FilesService {
+
+    private baseUrl = 'http://localhost:8080/uploads';
 
     constructor(private http: HttpClient) { }
 
-    // 🔹 Fetch list (Spring Data REST wraps in _embedded)
-    getAll(): Observable<MeasurementImport[]> {
+    /**
+     *  Fetches the list of completed uploads from the server
+     * @returns An observable emitting the list of completed uploads
+     */
+    getAll(): Observable<Upload[]> {
         return this.http.get<any>(this.baseUrl).pipe(
-            map(response => response._embedded?.imports ?? [])
+            map(response => response._embedded?.uploads ?? [])
         );
     }
 
-    // 🔹 Fetch single by id
-    getOne(id: number): Observable<MeasurementImport> {
-        return this.http.get<MeasurementImport>(`${this.baseUrl}/${id}`);
-    }
-
-    upload(file: File) {
+    /**
+     * Uploads a single file to the server
+     * 
+     * @param file 
+     * @returns  An observable emitting the HTTP events during the upload process
+     */
+    upload(file: File): Observable<HttpEvent<any>> {
         const formData = new FormData();
         formData.append('file', file, file.name);
 
         console.log(`Sending file ${file.name}`);
 
-
-        //   this.uploading = true;
-
-        this.http.post('http://localhost:8080/measurements/import', formData, {
+        return this.http.post(this.baseUrl, formData, {
             reportProgress: true,
             observe: 'events'
-        }).pipe(
-            // finalize(() => this.uploading = false)
-        ).subscribe({
-            next: (event: HttpEvent<any>) => {
-                if (event.type === HttpEventType.Response) {
-                    console.log('Upload complete:', event.body);
-                    // this.uploading = false;
-                    // this.uploadComplete.emit();
-                }
-            },
-            error: (err) => console.error('Upload failed:', err)
         });
     }
 }

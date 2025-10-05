@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,10 +17,10 @@ import { MatButtonModule } from '@angular/material/button';
       (click)="fileInput.click()"
     >
       <mat-icon>cloud_upload</mat-icon>
-      <p>Drag & Drop files here or click to select</p>
+      <p>Drag & Drop file here or click to select</p>
       <input type="file" multiple (change)="onFileSelect($event)" hidden #fileInput />
       <button mat-raised-button color="primary" (click)="fileInput.click(); $event.stopPropagation();">
-        Select Files
+        Select File
       </button>
     </div>
   `,
@@ -40,7 +40,9 @@ import { MatButtonModule } from '@angular/material/button';
       background-color: rgba(25, 118, 210, 0.1);
     }
     .dropzone mat-icon {
-      font-size: 48px;
+      font-size: 70px;
+      height: 70px;
+      width: 70px;  
     }
     .dropzone p {
       margin: 10px 0;
@@ -54,6 +56,7 @@ export class DragDropUploadComponent {
   isDragging = false;
 
   @Output() filesSelected = new EventEmitter<File[]>();
+  @ViewChild("fileInput") fileInput!: ElementRef<HTMLInputElement>;
 
   onDragOver(event: DragEvent) {
     event.preventDefault();
@@ -87,5 +90,9 @@ export class DragDropUploadComponent {
       files.push(fileList.item(i)!);
     }
     this.filesSelected.emit(files);
+  }
+
+  openFileDialog() {
+    this.fileInput.nativeElement.click();
   }
 }

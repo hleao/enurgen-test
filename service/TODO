@@ -1,11 +1,11 @@
 TODO
-Allow CORS for every request
-upload direct
+Don't allow CORS for every request
 table/grid
-check duplicated upload
 Authentication
-Redesign API
 Limit file size 
 Table index
 Improve Error message when no file is present with @ControllerAdvice and @ExceptionHandler(MissingServletRequestPartException.class)
 Multiple file upload
+Async import
+
+UI handle server down
